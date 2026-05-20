@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+$primary: #a247f8;
+$secondary: #0d6efd;
+$bg-light: #f4f7f6;
+$light: #fefefe;
+$text-dark: #2c3e50;
+$text-muted: #7f8c8d;
+$sunny-color: #f1c40f;
+$danger: #e72c17;
+
+$font-heading: "Montserrat Alternates", sans-serif;
+$font-body: "Inter", sans-serif;
+
+$fw-regular: 500;
+$fw-bold: 700;
+$fw-black: 900;
+
+@function light($color, $percentage) {
+  @return mix(#fff, $color, $percentage);
+}
+
+@function dark($color, $percentage) {
+  @return mix(#000000, $color, $percentage);
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@import "./general.scss";
+@import "./header.scss";
+@import "./auth.scss";
+@import "./footer.scss";
