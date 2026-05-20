@@ -5,7 +5,9 @@ include_once "../repositories/cityRepository.php";
 include_once "../authBase.php";
 include_once "../pathHelper.php";
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 class AddCityPage extends AuthBase
 {
@@ -76,17 +78,7 @@ class AddCityPage extends AuthBase
 
     public function post(): void
     {
-        // 1. Замінюємо можливі коми на крапки, щоб координати були точними
-        $posX = str_replace(',', '.', $_POST['positionX'] ?? '0');
-        $posY = str_replace(',', '.', $_POST['positionY'] ?? '0');
-
-        // 2. Створюємо місто НАДІЙНО (перший параметр 0 - це ID, далі назва, X та Y)
-        $city = new City(
-            0, 
-            htmlspecialchars(trim($_POST['name'] ?? '')), 
-            (float) $posX, 
-            (float) $posY
-        );
+        $city = new City(0, htmlspecialchars($_POST['name'] ?? ''), (float) ($_POST['positionX'] ?? 0), (float) ($_POST['positionY'] ?? 0));
 
         $db = new Database();
         $cityRepo = new CityRepository($db);
